@@ -288,8 +288,9 @@ fi
 if [ -x "$GECOOS_BIN" ]; then
 	(
 		sleep 8
-		if ! ip addr show dev br0 2>/dev/null | grep -q "6.7.8.9/24"; then
-			ip addr add 6.7.8.9/24 dev br0 2>/dev/null
+		# 检查br0:0是否已经配置，避免重复执行ifconfig报错
+		if ! ifconfig br0:0 2>/dev/null | grep -q "6.7.8.9"; then
+			ifconfig br0:0 6.7.8.9 netmask 255.255.255.0 up
 		fi
 		sleep 22
 		if [ "$(nvram get gecoac_enable)" != "0" ]; then
@@ -300,6 +301,7 @@ if [ -x "$GECOOS_BIN" ]; then
 		fi
 	) &
 fi
+
 
 EOF
 		chmod 755 "$script_started"
