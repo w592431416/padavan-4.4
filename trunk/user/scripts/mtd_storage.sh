@@ -290,8 +290,10 @@ fi
 if [ -x "$GECOOS_BIN" ]; then
 	(
 		sleep 8
-		if ! ip addr show dev br0 2>/dev/null | grep -q "6.7.8.9/"; then
+		if command -v ip >/dev/null 2>&1; then
 			ip addr add 6.7.8.9/24 dev br0 2>/dev/null
+		else
+			ifconfig br0:0 6.7.8.9 netmask 255.255.255.0 up 2>/dev/null
 		fi
 		sleep 22
 		if [ "$(nvram get gecoac_enable)" != "0" ]; then
