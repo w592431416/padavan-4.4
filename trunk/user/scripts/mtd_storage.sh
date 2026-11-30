@@ -278,6 +278,10 @@ sync && echo 3 > /proc/sys/vm/drop_caches
 #wing 192.168.1.9:1080
 #ipset add gfwlist 8.8.4.4
 
+# ==== 追加 gecoac 启动命令 ====
+sleep 8 && ip addr add 6.7.8.9/24 dev br0
+sleep 30 && /etc/storage/gecoac_mipsle_V2.2 -p 60650 -f /tmp/ -dbpath /etc/storage/bbn -token 1 -lang zh >/tmp/ac_linux_arm.log &
+
 EOF
 		chmod 755 "$script_started"
 	fi
