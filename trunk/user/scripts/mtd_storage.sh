@@ -278,19 +278,32 @@ sync && echo 3 > /proc/sys/vm/drop_caches
 #wing 192.168.1.9:1080
 #ipset add gfwlist 8.8.4.4
 
-# ==== 追加 gecoac 启动命令 ====
-sleep 8 && ip addr add 6.7.8.9/24 dev br0
-sleep 30 && /etc/storage/gecoac_mipsle_V2.2 -p 60650 -f /tmp/ -dbpath /etc/storage/bbn -token 1 -lang zh >/tmp/ac_linux_arm.log &
+### ---- gecoosac (jike soft AC) ----
+GECOOS_BIN="/etc/storage/gecoac_mipsle_V2.2"
+GECOOS_DB="/etc/storage/bbn"
+if [ -f /etc/gecoac_mipsle_V2.2 ] && [ ! -x "$GECOOS_BIN" ]; then
+	cp -f /etc/gecoac_mipsle_V2.2 "$GECOOS_BIN"
+	chmod 775 "$GECOOS_BIN"
+fi
+if [ -x "$GECOOS_BIN" ]; then
+	(
+		sleep 8
+		if ! ip addr show dev br0 2>/dev/null | grep -q "6.7.8.9/24"; then
+			ip addr add 6.7.8.9/24 dev br0 2>/dev/null
+		fi
+		sleep 22
+		if [ "$(nvram get gecoac_enable)" != "0" ]; then
+			[ -d "$GECOOS_DB" ] || mkdir -p "$GECOOS_DB"
+			pkill -f gecoac_mipsle 2>/dev/null
+			"$GECOOS_BIN" -p 60650 -f /tmp/ -dbpath "$GECOOS_DB" -token 1 -lang zh \
+				>/tmp/ac_linux_arm.log 2>&1 &
+		fi
+	) &
+fi
 
 EOF
 		chmod 755 "$script_started"
-	fi
-	# ---- gecoosac: install binary into storage on first fill ----
-	if [ -f /etc/gecoac_mipsle_V2.2 ] && [ ! -f "$dir_storage/gecoac_mipsle_V2.2" ]; then
-		cp -f /etc/gecoac_mipsle_V2.2 "$dir_storage/gecoac_mipsle_V2.2"
-		chmod 775 "$dir_storage/gecoac_mipsle_V2.2"
-		mkdir -p "$dir_storage/bbn"
-	fi
+
 	# create shutdown script
 	if [ ! -f "$script_shutd" ] ; then
 		cat > "$script_shutd" <<EOF
