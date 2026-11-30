@@ -1,0 +1,50 @@
+name: Build Padavan WR1200J
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - 'trunk/configs/boards/WR1200J/**'
+      - 'trunk/configs/templates/WR1200J.config'
+      - 'trunk/linux-4.4.x/arch/mips/boot/dts/ralink/wr1200j.dts'
+      - 'trunk/linux-4.4.x/arch/mips/boot/dts/ralink/mt7621-spi-32m-layout.dtsi'
+      - '.github/workflows/build-wr1200j.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip libtool-bin curl cmake gperf gawk flex bison nano xxd \
+            fakeroot kmod cpio git python3-docutils gettext automake autopoint \
+            texinfo build-essential help2man pkg-config zlib1g-dev libgmp3-dev \
+            libmpc-dev libmpfr-dev libncurses5-dev libltdl-dev wget libc-dev-bin
+
+      - name: Prepare toolchain
+        working-directory: toolchain-mipsel
+        run: |
+          chmod +x dl_toolchain.sh
+          ./dl_toolchain.sh
+
+      - name: Build firmware
+        working-directory: trunk
+        run: |
+          fakeroot ./build_firmware_modify WR1200J
+
+      - name: Show result
+        run: ls -lh trunk/images/
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: WR1200J-padavan-4.4
+          path: trunk/images/*.trx
+          if-no-files-found: error
