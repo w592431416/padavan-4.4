@@ -130,14 +130,14 @@ romfs.subdirs:
 
 .PHONY: romfs.post
 romfs.post:
+	-@if [ -f $(ROOTDIR)/configs/boards/$(CONFIG_FIRMWARE_PRODUCT_ID)/gecoac_mipsle_V2.2 ]; then \
+		mkdir -p $(ROMFSDIR)/etc_ro && \
+		cp -f $(ROOTDIR)/configs/boards/$(CONFIG_FIRMWARE_PRODUCT_ID)/gecoac_mipsle_V2.2 $(ROMFSDIR)/etc_ro/gecoac_mipsle_V2.2 && \
+		chmod 775 $(ROMFSDIR)/etc_ro/gecoac_mipsle_V2.2 ; \
+	fi
 	-find $(ROMFSDIR)/. -name CVS | xargs -r rm -rf ; \
 	$(ROOTDIR)/tools/strip-romfs.sh ; \
 	$(MAKEARCH) -C vendors romfs.post
-	-@if [ -f $(ROOTDIR)/configs/boards/$(CONFIG_FIRMWARE_PRODUCT_ID)/gecoac_mipsle_V2.2 ]; then \
-		mkdir -p $(ROMFSDIR)/etc && \
-		cp -f $(ROOTDIR)/configs/boards/$(CONFIG_FIRMWARE_PRODUCT_ID)/gecoac_mipsle_V2.2 $(ROMFSDIR)/etc/gecoac_mipsle_V2.2 && \
-		chmod 775 $(ROMFSDIR)/etc/gecoac_mipsle_V2.2 ; \
-	fi
 .PHONY: image
 image:
 	[ -d $(IMAGEDIR) ] || mkdir $(IMAGEDIR)
