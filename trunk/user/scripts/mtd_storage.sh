@@ -305,7 +305,7 @@ fi
 
 EOF
 		chmod 755 "$script_started"
-
+	fi
 	# create shutdown script
 	if [ ! -f "$script_shutd" ] ; then
 		cat > "$script_shutd" <<EOF
