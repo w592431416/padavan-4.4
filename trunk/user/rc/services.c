@@ -307,7 +307,10 @@ void restart_ttyd(void){
 #endif
 
 void restart_gecoac(void){
-	eval("/usr/bin/gecoac.sh","restart");
+	if (nvram_get_int("gecoac_enable") == 0)
+		eval("/usr/bin/gecoac.sh","stop");
+	else
+		eval("/usr/bin/gecoac.sh","restart");
 }
 
 #if defined(APP_SHADOWSOCKS)
