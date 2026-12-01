@@ -244,6 +244,7 @@ func_fill()
 	# create start script
 	if [ ! -f "$script_start" ] ; then
 		reset_ss.sh -a
+		echo '[ -f /etc/storage/started_script.sh ] && sh /etc/storage/started_script.sh' >> "$script_start"
 	fi
 
 	# create started script
