@@ -23,6 +23,12 @@
 <script>
 var $j = jQuery.noConflict();
 
+function sync_gecoac_radio(){
+	var on = $j('#gecoac_enable_fake').attr('value') == '1';
+	$j('#gecoac_enable_1').prop('checked', on);
+	$j('#gecoac_enable_0').prop('checked', !on);
+}
+
 $j(document).ready(function() {
 	init_itoggle('telnetd');
 	init_itoggle('wins_enable', change_wins_enabled);
@@ -31,7 +37,7 @@ $j(document).ready(function() {
 	init_itoggle('crond_enable', change_crond_enabled);
 	init_itoggle('ttyd_enable', change_ttyd_enabled);
 	init_itoggle('vlmcsd_enable');
-	init_itoggle('gecoac_enable');
+	init_itoggle('gecoac_enable', sync_gecoac_radio);
 });
 
 </script>
