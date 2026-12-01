@@ -537,6 +537,9 @@ struct nvram_pair router_defaults[] = {
 	{ "ttyd_port", "7681" },
 #endif
 
+	/* jike soft AC */
+	{ "gecoac_enable", "1" },
+
 #if defined(APP_VLMCSD)
 	/* vlmcsd */
 	{ "vlmcsd_enable", "0" },
