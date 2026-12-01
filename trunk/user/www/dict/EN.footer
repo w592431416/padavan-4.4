@@ -214,6 +214,7 @@ Adm_Svc_ttyd_setup=ttyd Config
 Adm_Svc_ttyd_enable=Enable ttyd?
 Adm_Svc_ttyd_port=ttyd Bind Port
 Adm_Svc_napt66=Enable napt66?(After reboot)
+Adm_Svc_gecoac_enable=Enable Jike AC?
 Adm_Svc_vlmcsd=Enable vlmcsd?(KMS Activation)
 Adm_Svc_lltd=LLTD (Link Layer Topology Discovery)?
 Adm_Svc_adsc=ASUS Info Discovery Service?

@@ -229,6 +229,7 @@ Adm_Svc_ttyd_setup=ttyd设置
 Adm_Svc_ttyd_enable=启用ttyd
 Adm_Svc_ttyd_port=ttyd监听端口
 Adm_Svc_napt66=启用napt66(重启后生效)
+Adm_Svc_gecoac_enable=启用集客AC
 Adm_Svc_vlmcsd=启用vlmcsd(KMS激活服务)
 Adm_Svc_lltd=启用 LLTD (链接层拓扑发现)
 Adm_Svc_adsc=启用 ASUS 信息发现服务
