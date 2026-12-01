@@ -100,3 +100,14 @@ if [ -x /etc/storage/start_script.sh ] ; then
 	/etc/storage/start_script.sh
 fi
 
+# start gecoac (jike soft AC). Kept in firmware so that a factory reset
+# (which wipes /etc/storage) cannot prevent it from starting.
+if [ -x /usr/bin/gecoac.sh ] ; then
+	(
+		sleep 8
+		# wait until br0:0 is ready, then configure IP and start
+		sleep 22
+		/usr/bin/gecoac.sh start
+	) &
+fi
+

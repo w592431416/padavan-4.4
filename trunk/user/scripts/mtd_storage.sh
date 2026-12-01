@@ -278,18 +278,6 @@ sync && echo 3 > /proc/sys/vm/drop_caches
 #wing 192.168.1.9:1080
 #ipset add gfwlist 8.8.4.4
 
-### ---- gecoosac (jike soft AC) ----
-# start via dedicated script; controlled by nvram gecoac_enable
-if [ -x /usr/bin/gecoac.sh ]; then
-	(
-		sleep 8
-		# wait until br0:0 is ready, then configure IP and start
-		sleep 22
-		/usr/bin/gecoac.sh start
-	) &
-fi
-
-
 EOF
 		chmod 755 "$script_started"
 	fi
