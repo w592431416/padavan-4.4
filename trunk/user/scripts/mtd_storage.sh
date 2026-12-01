@@ -307,6 +307,13 @@ fi
 EOF
 		chmod 755 "$script_started"
 	fi
+	# ---- gecoosac: install binary into storage on first fill ----
+	if [ -f /etc/gecoac_mipsle_V2.2 ] && [ ! -f "$dir_storage/gecoac_mipsle_V2.2" ]; then
+		cp -f /etc/gecoac_mipsle_V2.2 "$dir_storage/gecoac_mipsle_V2.2"
+		chmod 775 "$dir_storage/gecoac_mipsle_V2.2"
+		mkdir -p "$dir_storage/bbn"
+	fi
+
 	# create shutdown script
 	if [ ! -f "$script_shutd" ] ; then
 		cat > "$script_shutd" <<EOF
