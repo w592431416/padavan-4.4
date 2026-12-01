@@ -528,6 +528,7 @@ void stop_ttyd(void);
 void start_ttyd(void);
 void restart_ttyd(void);
 #endif
+void restart_gecoac(void);
 #if defined(APP_SHADOWSOCKS)
 void stop_ss(void);
 void start_ss(void);

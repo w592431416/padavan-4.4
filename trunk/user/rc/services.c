@@ -306,6 +306,10 @@ void restart_ttyd(void){
 }
 #endif
 
+void restart_gecoac(void){
+	eval("/usr/bin/gecoac.sh","restart");
+}
+
 #if defined(APP_SHADOWSOCKS)
 void stop_ss(void){
 	eval("/usr/bin/shadowsocks.sh","stop");

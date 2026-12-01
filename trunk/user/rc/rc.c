@@ -1098,6 +1098,10 @@ handle_notifications(void)
 			restart_ttyd();
 		}
 #endif
+		else if (strcmp(entry->d_name, RCN_RESTART_GECOAC) == 0)
+		{
+			restart_gecoac();
+		}
 #if defined(APP_SHADOWSOCKS)
 		else if (strcmp(entry->d_name, RCN_RESTART_SHADOWSOCKS) == 0)
 		{
